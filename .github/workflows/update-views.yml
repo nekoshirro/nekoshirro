@@ -1,0 +1,33 @@
+name: Update Profile Views Badge
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate Material You profile views widget SVGs
+        run: python3 build.py --fetch-views --views-only --out-dir /tmp/views-out
+
+      - name: Publish to orphan views branch
+        run: |
+          set -e
+          cd /tmp/views-out
+          git init -b views
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add views-widget-dark.svg views-widget-light.svg
+          git commit -m "chore: update profile views widget"
+          git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" views:views
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

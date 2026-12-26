@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="32" viewBox="0 0 640 32" role="img" aria-label="material 3 expressive divider">
+<title>material 3 expressive divider</title>
+<style>.drop{will-change:transform,opacity;animation:drop .42s cubic-bezier(.2,0,0,1) both}.spin{transform-box:fill-box;transform-origin:center;will-change:transform;animation:spin 48s linear infinite}.spin-r{transform-box:fill-box;transform-origin:center;will-change:transform;animation:spin 34s linear infinite reverse}.spin-s{transform-box:fill-box;transform-origin:center;will-change:transform;animation:spin 22s linear infinite}.bob{transform-box:fill-box;transform-origin:center;will-change:transform;animation:bob 6.6s cubic-bezier(.45,.05,.55,.95) infinite}.pulse-bar{transform-box:fill-box;transform-origin:left center;will-change:transform,opacity;animation:pbar 4.2s cubic-bezier(.45,.05,.55,.95) infinite}.wave{will-change:transform;animation:wave 3s linear infinite}@keyframes drop{from{opacity:0;transform:translate3d(0,-12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes bob{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(0,-6px,0) rotate(10deg)}}@keyframes pbar{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(1.08);opacity:.85}}@keyframes wave{from{transform:translate3d(0,0,0)}to{transform:translate3d(-48px,0,0)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs>
+  <linearGradient id="dl" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#005cc5" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#005cc5" stop-opacity="0.78"/>
+  </linearGradient>
+  <linearGradient id="dr" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#005cc5" stop-opacity="0.78"/>
+    <stop offset="100%" stop-color="#005cc5" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<rect x="16" y="14.5" width="248" height="3" rx="1.5" fill="url(#dl)"/>
+<rect x="276" y="12.5" width="16" height="7" rx="3.5" fill="#c5e2ff"/>
+<path class="spin-s" d="M320.0 5.0 L322.8 13.2 L331.0 16.0 L322.8 18.8 L320.0 27.0 L317.2 18.8 L309.0 16.0 L317.2 13.2Z" fill="#005cc5"/>
+<rect x="348" y="12.5" width="16" height="7" rx="3.5" fill="#bceeff"/>
+<rect x="376" y="14.5" width="248" height="3" rx="1.5" fill="url(#dr)"/>
+</svg>
