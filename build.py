@@ -341,15 +341,23 @@ def build_social(theme: str, name: str, path_d: str, shape: str, tone_idx: int) 
 </svg>'''
 
 
+def parse_komarev_views(svg: str) -> str:
+    m = re.search(r"PROFILE VIEWS:\s*([0-9,]+)", svg, re.IGNORECASE)
+    if m:
+        return m.group(1)
+    # style=flat omits aria-label/title and renders the count in <text> nodes
+    nums = re.findall(r"<text\b[^>]*>\s*([0-9][0-9,]*)\s*</text>", svg)
+    if nums:
+        return nums[-1]
+    raise RuntimeError("Could not parse view count from komarev response")
+
+
 def fetch_komarev_views(username: str = "nekoshirro") -> str:
     url = f"https://komarev.com/ghpvc/?username={username}&style=flat"
     req = urllib.request.Request(url, headers={"User-Agent": "nekoshirro-readme-builder"})
     with urllib.request.urlopen(req, timeout=15) as resp:
         svg = resp.read().decode("utf-8", errors="replace")
-    m = re.search(r"PROFILE VIEWS:\s*([0-9,]+)", svg, re.IGNORECASE)
-    if not m:
-        raise RuntimeError("Could not parse view count from komarev response")
-    return m.group(1)
+    return parse_komarev_views(svg)
 
 
 def build_readme() -> str:
