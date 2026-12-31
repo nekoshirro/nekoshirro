@@ -167,35 +167,36 @@ def build_wave(theme: str) -> str:
 
 
 def build_bianca_badge(theme: str, mascot_png_b64: str, glyphs: dict) -> str:
+    # 392x112 with built-in 6px X / 8px Y transparent margin (392 + 244 = 636px desktop; clean centered wrap on mobile)
     p = THEMES[theme]
-    w, h = 384, 104
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Developer of: Bianca Project. Current: Android 17 (CP2A.260605.016)">
-<title>Bianca Project — Android 17 (CP2A.260605.016)</title>
+    w, h = 392, 112
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Developer of: Bianca Project. Current: Android 17 (CP4A.261205.010)">
+<title>Bianca Project — Android 17 (CP4A.261205.010)</title>
 {style_block()}
 <g class="drop" style="animation-delay:.08s">
-  <rect x="2" y="4" width="{w - 4}" height="{h - 8}" rx="34" fill="{p["bg"]}" stroke="{p["pri"]}" stroke-opacity="0.30" stroke-width="1.5"/>
+  <rect x="6" y="8" width="380" height="96" rx="34" fill="{p["bg"]}" stroke="{p["pri"]}" stroke-opacity="0.30" stroke-width="1.5"/>
 
   <!-- Rotating 8-lobe M3E scalloped cookie with generous frame around transparent Bianca mascot -->
-  <path class="spin" d="{cookie_path(54, 52, 38, 8, 0.105, 64)}" fill="{p["pc"]}" stroke="{p["pri"]}" stroke-width="1.4" stroke-opacity="0.50"/>
-  <image x="28" y="26" width="52" height="52" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{mascot_png_b64}"/>
+  <path class="spin" d="{cookie_path(58, 56, 38, 8, 0.105, 64)}" fill="{p["pc"]}" stroke="{p["pri"]}" stroke-width="1.4" stroke-opacity="0.50"/>
+  <image x="32" y="30" width="52" height="52" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{mascot_png_b64}"/>
 
-  <!-- Crisp Android 17 Google Sans vector outlines -->
-  {glyph_elem(glyphs["bianca_label"], 108, 35, p["pri"])}
-  {glyph_elem(glyphs["bianca_title"], 108, 57, p["text"])}
-  {glyph_elem(glyphs["bianca_sub"], 108, 78, p["sub"])}
+  <!-- Crisp Android 17 Google Sans vector outlines (uniform unbold on Current line) -->
+  {glyph_elem(glyphs["bianca_label"], 112, 39, p["pri"])}
+  {glyph_elem(glyphs["bianca_title"], 112, 61, p["text"])}
+  {glyph_elem(glyphs["bianca_sub"], 112, 82, p["sub"])}
 
   <!-- External link arrow -->
-  <path d="M348 57 L358 47 M349 47 L358 47 L358 56" fill="none" stroke="{p["pri"]}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M352 61 L362 51 M353 51 L362 51 L362 60" fill="none" stroke="{p["pri"]}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 </svg>'''
 
 
 def build_views_badge(theme: str, count_str: str, glyphs: dict) -> str:
-    # Opsi 2 Android 17 Bento Widget (236x104 -> 384 + 16 + 236 = 636px exact alignment with stack!)
+    # 244x112 with built-in 6px X / 8px Y transparent margin (392 + 244 = 636px exact alignment with stack!)
     p = THEMES[theme]
     digits = glyphs["widget_digits"]
     label_g = glyphs["widget_label"]
-    w, h = 236, 104
+    w, h = 244, 112
 
     digit_elems = []
     cur_x = 0.0
@@ -210,30 +211,30 @@ def build_views_badge(theme: str, count_str: str, glyphs: dict) -> str:
 <title>Profile views: {count_str}</title>
 {style_block()}
 <defs>
-  <clipPath id="vw-clip"><rect x="2" y="4" width="{w - 4}" height="{h - 8}" rx="34"/></clipPath>
+  <clipPath id="vw-clip"><rect x="6" y="8" width="232" height="96" rx="34"/></clipPath>
 </defs>
 <g class="drop" style="animation-delay:.14s">
-  <rect x="2" y="4" width="{w - 4}" height="{h - 8}" rx="34" fill="{p["bg"]}" stroke="{p["pri"]}" stroke-opacity="0.30" stroke-width="1.5"/>
+  <rect x="6" y="8" width="232" height="96" rx="34" fill="{p["bg"]}" stroke="{p["pri"]}" stroke-opacity="0.30" stroke-width="1.5"/>
 
   <!-- Subtle rotating M3E scalloped cookie accent in corner -->
   <g clip-path="url(#vw-clip)">
-    <path class="spin-r" d="{cookie_path(216, 94, 48, 8, 0.10, 56)}" fill="{p["blob"]}" opacity="0.85"/>
+    <path class="spin-r" d="{cookie_path(220, 98, 48, 8, 0.10, 56)}" fill="{p["blob"]}" opacity="0.85"/>
   </g>
 
   <!-- Top row: Material 3 tonal eye badge + Profile views -->
-  <circle cx="34" cy="31" r="13" fill="{p["pc"]}"/>
-  <g transform="translate(25.5,22.5) scale(0.71)" fill="none" stroke="{p["onpc"]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="38" cy="35" r="13" fill="{p["pc"]}"/>
+  <g transform="translate(29.5,26.5) scale(0.71)" fill="none" stroke="{p["onpc"]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/>
     <circle cx="12" cy="12" r="2.8" fill="{p["onpc"]}" stroke="none"/>
   </g>
-  {glyph_elem(label_g, 55, 35.5, p["pri"])}
+  {glyph_elem(label_g, 59, 39.5, p["pri"])}
 
   <!-- Big expressive Android 17 Google Sans metric -->
-  <g transform="translate(24,74)">{"".join(digit_elems)}</g>
+  <g transform="translate(28,77)">{"".join(digit_elems)}</g>
 
   <!-- Expressive pulsing accent bars -->
-  <rect class="pulse-bar" x="24" y="83" width="34" height="4.5" rx="2.25" fill="{p["pri"]}"/>
-  <rect x="63" y="83" width="12" height="4.5" rx="2.25" fill="{p["ter"]}" opacity="0.85"/>
+  <rect class="pulse-bar" x="28" y="87" width="34" height="4.5" rx="2.25" fill="{p["pri"]}"/>
+  <rect x="67" y="87" width="12" height="4.5" rx="2.25" fill="{p["ter"]}" opacity="0.85"/>
 </g>
 </svg>'''
 
@@ -321,7 +322,7 @@ def build_social(theme: str, name: str, path_d: str, shape: str, tone_idx: int) 
     bg_c, fg_c = tones[tone_idx % len(tones)]
     if name == "email":
         icon_markup = (
-            f'<g transform="translate(15,15) scale(1.0833)">'
+            f'<g transform="translate(21,15) scale(1.0833)">'
             f'<path d="M1.6 8.2v10.2c0 1 .8 1.8 1.8 1.8h2.8V11.8L1.6 8.2z" fill="{fg_c}" opacity="0.88"/>'
             f'<path d="M17.8 20.2h2.8c1 0 1.8-.8 1.8-1.8V8.2l-4.6 3.6v8.4z" fill="{fg_c}" opacity="0.88"/>'
             f'<path d="M17.8 5.2v6.1l4.6-3.6V6.1c0-2-2.2-3.1-3.8-1.9l-.8.6v.4z" fill="{fg_c}" opacity="0.72"/>'
@@ -330,12 +331,12 @@ def build_social(theme: str, name: str, path_d: str, shape: str, tone_idx: int) 
             f'</g>'
         )
     else:
-        icon_markup = f'<g transform="translate(16,16)"><path d="{path_d}" fill="{fg_c}"/></g>'
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56" role="img" aria-label="{name}">
+        icon_markup = f'<g transform="translate(22,16)"><path d="{path_d}" fill="{fg_c}"/></g>'
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="68" height="56" viewBox="0 0 68 56" role="img" aria-label="{name}">
 <title>{name}</title>
 {style_block()}
 <g class="drop" style="animation-delay:{0.06 + tone_idx * 0.04:.2f}s">
-  {shape_container(28, 28, shape, bg_c)}
+  {shape_container(34, 28, shape, bg_c)}
   {icon_markup}
 </g>
 </svg>'''
@@ -373,7 +374,8 @@ def build_readme() -> str:
   </picture>
 
   <p align="center">
-    <a href="https://github.com/BiancaShinkaiPrjkt"><picture><source media="(prefers-color-scheme: dark)" srcset="./asset/bianca-dark.svg"><img src="./asset/bianca-light.svg" width="384" height="104" alt="Developer of: Bianca Project. Current: Android 17 (CP2A.260605.016)"></picture></a>&#160;&#160;&#160;&#160;<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nekoshirro/nekoshirro/views/views-widget-dark.svg"><img src="https://raw.githubusercontent.com/nekoshirro/nekoshirro/views/views-widget-light.svg" width="236" height="104" alt="Profile views"></picture>
+    <a href="https://github.com/BiancaShinkaiPrjkt"><picture><source media="(prefers-color-scheme: dark)" srcset="./asset/bianca-dark.svg"><img src="./asset/bianca-light.svg" width="392" alt="Developer of: Bianca Project. Current: Android 17 (CP4A.261205.010)"></picture></a>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nekoshirro/nekoshirro/views/views-widget-dark.svg"><img src="https://raw.githubusercontent.com/nekoshirro/nekoshirro/views/views-widget-light.svg" width="244" alt="Profile views"></picture>
   </p>
 
   <p align="center">
@@ -391,7 +393,7 @@ def build_readme() -> str:
   </p>
 
   <p align="center">
-    <a href="mailto:ais.muzakky@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./asset/social-email-dark.svg"><img src="./asset/social-email-light.svg" width="52" alt="email"></picture></a>&#160;&#160;&#160;<a href="https://id.linkedin.com/in/hafidz-muzakky"><picture><source media="(prefers-color-scheme: dark)" srcset="./asset/social-linkedin-dark.svg"><img src="./asset/social-linkedin-light.svg" width="52" alt="linkedin"></picture></a>&#160;&#160;&#160;<a href="https://www.instagram.com/hfdz.ky/"><picture><source media="(prefers-color-scheme: dark)" srcset="./asset/social-instagram-dark.svg"><img src="./asset/social-instagram-light.svg" width="52" alt="instagram"></picture></a>&#160;&#160;&#160;<a href="https://t.me/nekoshirro"><picture><source media="(prefers-color-scheme: dark)" srcset="./asset/social-telegram-dark.svg"><img src="./asset/social-telegram-light.svg" width="52" alt="telegram"></picture></a>
+    <a href="mailto:ais.muzakky@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./asset/social-email-dark.svg"><img src="./asset/social-email-light.svg" width="64" alt="email"></picture></a><a href="https://id.linkedin.com/in/hafidz-muzakky"><picture><source media="(prefers-color-scheme: dark)" srcset="./asset/social-linkedin-dark.svg"><img src="./asset/social-linkedin-light.svg" width="64" alt="linkedin"></picture></a><a href="https://www.instagram.com/hfdz.ky/"><picture><source media="(prefers-color-scheme: dark)" srcset="./asset/social-instagram-dark.svg"><img src="./asset/social-instagram-light.svg" width="64" alt="instagram"></picture></a><a href="https://t.me/nekoshirro"><picture><source media="(prefers-color-scheme: dark)" srcset="./asset/social-telegram-dark.svg"><img src="./asset/social-telegram-light.svg" width="64" alt="telegram"></picture></a>
   </p>
 
   <img src="https://komarev.com/ghpvc/?username=nekoshirro&style=flat" width="1" height="1" alt="" />
